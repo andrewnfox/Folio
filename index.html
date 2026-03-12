@@ -1,0 +1,2877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FOLIO</title>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/prop-types@15/prop-types.min.js"></script>
+<script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F8FAFC;color:#0F172A;font-family:'DM Mono',monospace;min-height:100vh}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:#F1F5F9}
+::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:3px}
+</style>
+</head>
+<body>
+<div id="root"><div style="display:flex;align-items:center;justify-content:center;height:100vh;color:#CBD5E1;font-family:monospace;font-size:12px;letter-spacing:3px">LOADING FOLIO…</div></div>
+<script>
+"use strict";
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+var _React = React,
+  useState = _React.useState,
+  useEffect = _React.useEffect,
+  useCallback = _React.useCallback,
+  useMemo = _React.useMemo;
+var _Recharts = Recharts,
+  Tooltip = _Recharts.Tooltip,
+  ResponsiveContainer = _Recharts.ResponsiveContainer,
+  BarChart = _Recharts.BarChart,
+  Bar = _Recharts.Bar,
+  XAxis = _Recharts.XAxis,
+  YAxis = _Recharts.YAxis,
+  CartesianGrid = _Recharts.CartesianGrid,
+  PieChart = _Recharts.PieChart,
+  Pie = _Recharts.Pie,
+  Cell = _Recharts.Cell;
+
+// ── CONFIG ────────────────────────────────────────────────────────────────────
+var ETH_WALLETS = [{
+  label: "Wallet 1",
+  address: "0xB78FBFd0D91AA6eb307D8d1685Bd4408cA16A425"
+}, {
+  label: "Wallet 2",
+  address: "0x25E4Be2a0BBcF72956C181D46DeD217d0bb87298"
+}];
+var REFRESH_MS = 120000;
+var PROXY = "https://corsproxy.io/?url=";
+
+// ── YAHOO TICKER MAP ──────────────────────────────────────────────────────────
+// pence:true → Yahoo returns GBp, divide by 100 for GBP
+// usd:true   → Yahoo returns USD, multiply by live FX rate
+var YAHOO_MAP = {
+  XSTR: {
+    y: "XSTR.L"
+  },
+  WBTC: {
+    y: "WBTC.L"
+  },
+  MSFT: {
+    y: "MSFT",
+    usd: true
+  },
+  AMZN: {
+    y: "AMZN",
+    usd: true
+  },
+  CRCL: {
+    y: "CRCL",
+    usd: true
+  },
+  GOOGL: {
+    y: "GOOGL",
+    usd: true
+  },
+  MSTR: {
+    y: "MSTR",
+    usd: true
+  },
+  INTC: {
+    y: "INTC",
+    usd: true
+  },
+  SHAR: {
+    y: "SHAR",
+    usd: true
+  },
+  OPEN: {
+    y: "OPEN",
+    usd: true
+  },
+  UBER: {
+    y: "UBER",
+    usd: true
+  },
+  ENPH: {
+    y: "ENPH",
+    usd: true
+  },
+  TDS: {
+    y: "TDS",
+    usd: true
+  },
+  NVO: {
+    y: "NVO",
+    usd: true
+  },
+  OSCR: {
+    y: "OSCR",
+    usd: true
+  },
+  OKLO: {
+    y: "OKLO",
+    usd: true
+  },
+  RKLB: {
+    y: "RKLB",
+    usd: true
+  },
+  CVX: {
+    y: "CVX",
+    usd: true
+  },
+  URNM: {
+    y: "URNP.L"
+  },
+  COPA: {
+    y: "COPA.L"
+  },
+  DGE: {
+    y: "DGE.L",
+    pence: true
+  },
+  JEQP: {
+    y: "JEQP.L"
+  },
+  BKIR: {
+    y: null
+  },
+  JNVR: {
+    y: "JNVR",
+    usd: true
+  },
+  AAOI: {
+    y: "AAOI",
+    usd: true
+  },
+  XDJP: {
+    y: "XDJP.L"
+  },
+  IKOR: {
+    y: "IKOR.L"
+  },
+  MANU: {
+    y: "MANU",
+    usd: true
+  },
+  DEFE: {
+    y: "DEFE",
+    usd: true
+  },
+  BIIB: {
+    y: "BIIB",
+    usd: true
+  },
+  PLUG: {
+    y: "PLUG",
+    usd: true
+  },
+  STRIVE: {
+    y: "STR",
+    usd: true
+  }
+};
+
+// ── HOLDINGS ─────────────────────────────────────────────────────────────────
+var HOLDINGS = [{
+  ticker: "XSTR",
+  name: "Xtrackers Sterling Cash Swap ETF",
+  type: "ETF",
+  qty: 614,
+  avgCost: 183.2042
+}, {
+  ticker: "WBTC",
+  name: "WisdomTree Physical Bitcoin ETC",
+  type: "ETC",
+  qty: 528,
+  avgCost: 19.857
+}, {
+  ticker: "MSFT",
+  name: "Microsoft Corp",
+  type: "Stock",
+  qty: 10.396534,
+  avgCost: 334.1825
+}, {
+  ticker: "AMZN",
+  name: "Amazon.com Inc",
+  type: "Stock",
+  qty: 12.459259,
+  avgCost: 159.3337
+}, {
+  ticker: "CRCL",
+  name: "Circle Internet Group Inc",
+  type: "Stock",
+  qty: 31.488273,
+  avgCost: 63.0451
+}, {
+  ticker: "GOOGL",
+  name: "Alphabet Inc (Class A)",
+  type: "Stock",
+  qty: 8.650856,
+  avgCost: 229.4859
+}, {
+  ticker: "MSTR",
+  name: "Strategy Inc",
+  type: "Stock",
+  qty: 4.085306,
+  avgCost: 121.4768
+}, {
+  ticker: "INTC",
+  name: "Intel Corp",
+  type: "Stock",
+  qty: 40.670243,
+  avgCost: 36.6098
+}, {
+  ticker: "SHAR",
+  name: "SharpLink Inc",
+  type: "Stock",
+  qty: 268.936991,
+  avgCost: 14.7639
+}, {
+  ticker: "OPEN",
+  name: "Opendoor Technologies",
+  type: "Stock",
+  qty: 285.224241,
+  avgCost: 6.9602
+}, {
+  ticker: "UBER",
+  name: "Uber Inc",
+  type: "Stock",
+  qty: 16.010147,
+  avgCost: 61.9982
+}, {
+  ticker: "ENPH",
+  name: "Enphase Energy Inc",
+  type: "Stock",
+  qty: 26.595743,
+  avgCost: 37.321
+}, {
+  ticker: "TDS",
+  name: "TDS",
+  type: "Stock",
+  qty: 16.536787,
+  avgCost: 30.0113
+}, {
+  ticker: "NVO",
+  name: "Novo Nordisk A/S (ADR)",
+  type: "Stock",
+  qty: 22,
+  avgCost: 42.8091
+}, {
+  ticker: "OSCR",
+  name: "Oscar Health Inc",
+  type: "Stock",
+  qty: 38.082044,
+  avgCost: 13.034
+}, {
+  ticker: "OKLO",
+  name: "Oklo Inc",
+  type: "Stock",
+  qty: 8.935785,
+  avgCost: 55.5407
+}, {
+  ticker: "RKLB",
+  name: "Rocket Lab Corporation",
+  type: "Stock",
+  qty: 9.534976,
+  avgCost: 57.2555
+}, {
+  ticker: "CVX",
+  name: "Chevron Corp",
+  type: "Stock",
+  qty: 4.081677,
+  avgCost: 121.5946
+}, {
+  ticker: "URNM",
+  name: "HANetf Sprott Uranium Miners ETF",
+  type: "ETF",
+  qty: 38,
+  avgCost: 13.0668
+}, {
+  ticker: "COPA",
+  name: "WisdomTree Copper ETC",
+  type: "ETC",
+  qty: 13,
+  avgCost: 37.7285
+}, {
+  ticker: "DGE",
+  name: "Diageo plc",
+  type: "Stock",
+  qty: 29,
+  avgCost: 16.799
+}, {
+  ticker: "JEQP",
+  name: "Equity Premium Income ETF",
+  type: "ETF",
+  qty: 26,
+  avgCost: 19.1681
+}, {
+  ticker: "BKIR",
+  name: "Barings Korea I Trust",
+  type: "Trust",
+  qty: 57.03,
+  avgCost: 8.767
+}, {
+  ticker: "JNVR",
+  name: "Janover Inc",
+  type: "Stock",
+  qty: 12.116873,
+  avgCost: 40.9619
+}, {
+  ticker: "AAOI",
+  name: "Applied Optoelectronics Inc",
+  type: "Stock",
+  qty: 6.673608,
+  avgCost: 74.3526
+}, {
+  ticker: "XDJP",
+  name: "Nikkei 225 ETF",
+  type: "ETF",
+  qty: 18,
+  avgCost: 27.38
+}, {
+  ticker: "IKOR",
+  name: "iShares MSCI Korea ETF",
+  type: "ETF",
+  qty: 7,
+  avgCost: 69.2871
+}, {
+  ticker: "MANU",
+  name: "Manchester United plc",
+  type: "Stock",
+  qty: 25.471486,
+  avgCost: null
+}, {
+  ticker: "DEFE",
+  name: "DeFi Development Corp",
+  type: "Stock",
+  qty: 49.818114,
+  avgCost: null
+}, {
+  ticker: "BIIB",
+  name: "Biogen Inc",
+  type: "Stock",
+  qty: 1.98537,
+  avgCost: null
+}, {
+  ticker: "PLUG",
+  name: "Plug Power Inc",
+  type: "Stock",
+  qty: 19.973666,
+  avgCost: null
+}, {
+  ticker: "STRIVE",
+  name: "Strive Inc",
+  type: "Stock",
+  qty: 3.955384,
+  avgCost: null
+}];
+var FALLBACK = {
+  XSTR: 179.95,
+  WBTC: 11.73,
+  MSFT: 289.93,
+  AMZN: 154.93,
+  CRCL: 61.57,
+  GOOGL: 230.22,
+  MSTR: 95.68,
+  INTC: 33.64,
+  SHAR: 5.03,
+  OPEN: 4.00,
+  UBER: 55.58,
+  ENPH: 31.17,
+  TDS: 33.01,
+  NVO: 27.64,
+  OSCR: 10.06,
+  OKLO: 46.43,
+  RKLB: 51.15,
+  CVX: 137.77,
+  URNM: 12.88,
+  COPA: 38.81,
+  DGE: 16.63,
+  JEQP: 19.17,
+  BKIR: 8.56,
+  JNVR: 40.96,
+  AAOI: 74.35,
+  XDJP: 27.38,
+  IKOR: 69.29,
+  MANU: 13.30,
+  DEFE: 2.58,
+  BIIB: 141.53,
+  PLUG: 1.32,
+  STRIVE: 5.85
+};
+var DIV_YIELD = {
+  XSTR: 4.8,
+  CVX: 4.5,
+  DGE: 3.8,
+  JEQP: 12.0,
+  MSFT: 0.8,
+  GOOGL: 0.5,
+  NVO: 1.8,
+  BIIB: 0.0,
+  BKIR: 3.0,
+  IKOR: 2.5,
+  XDJP: 1.8,
+  URNM: 0.3
+};
+var DIVIDENDS = [{
+  date: "2026-03-10",
+  ticker: "CVX",
+  name: "Chevron",
+  amount: 4.59
+}, {
+  date: "2026-03-05",
+  ticker: "XSTR",
+  name: "Xtrackers SONIA ETF",
+  amount: 2192.22
+}, {
+  date: "2026-01-30",
+  ticker: "YMAP",
+  name: "Big Tech Option Inc",
+  amount: 226.27
+}, {
+  date: "2026-01-21",
+  ticker: "MTCH",
+  name: "Match",
+  amount: 1.06
+}, {
+  date: "2025-12-17",
+  ticker: "NKE",
+  name: "Nike",
+  amount: 5.65
+}, {
+  date: "2025-11-28",
+  ticker: "YMAP",
+  name: "Big Tech Option Inc",
+  amount: 242.85
+}, {
+  date: "2025-11-20",
+  ticker: "AMKR",
+  name: "Amkor Technology",
+  amount: 3.52
+}, {
+  date: "2025-11-12",
+  ticker: "MSFT",
+  name: "Microsoft",
+  amount: 3.09
+}, {
+  date: "2025-10-31",
+  ticker: "YMAP",
+  name: "Big Tech Option Inc",
+  amount: 248.91
+}, {
+  date: "2025-09-26",
+  ticker: "YMAP",
+  name: "Big Tech Option Inc",
+  amount: 201.14
+}, {
+  date: "2025-09-22",
+  ticker: "MTCH",
+  name: "Match",
+  amount: 1.06
+}, {
+  date: "2025-09-17",
+  ticker: "NKE",
+  name: "Nike",
+  amount: 5.48
+}, {
+  date: "2025-08-20",
+  ticker: "MSFT",
+  name: "Microsoft",
+  amount: 0.77
+}, {
+  date: "2025-08-05",
+  ticker: "XSTR",
+  name: "Xtrackers SONIA ETF",
+  amount: 2388.73
+}, {
+  date: "2025-07-22",
+  ticker: "MTCH",
+  name: "Match",
+  amount: 1.06
+}, {
+  date: "2025-07-10",
+  ticker: "NVDA",
+  name: "Nvidia",
+  amount: 0.38
+}, {
+  date: "2025-06-18",
+  ticker: "NKE",
+  name: "Nike",
+  amount: 5.38
+}, {
+  date: "2025-06-12",
+  ticker: "UNH",
+  name: "UnitedHealth",
+  amount: 3.22
+}, {
+  date: "2025-05-30",
+  ticker: "GOOGL",
+  name: "Alphabet",
+  amount: 2.70
+}, {
+  date: "2025-05-20",
+  ticker: "AMAT",
+  name: "Applied Materials",
+  amount: 1.05
+}, {
+  date: "2025-04-22",
+  ticker: "MTCH",
+  name: "Match",
+  amount: 1.06
+}, {
+  date: "2025-03-19",
+  ticker: "NKE",
+  name: "Nike",
+  amount: 4.56
+}];
+var INTEREST = [{
+  date: "2026-02-16",
+  amount: 3.06
+}, {
+  date: "2026-01-15",
+  amount: 5.10
+}, {
+  date: "2025-12-16",
+  amount: 4.88
+}, {
+  date: "2025-11-17",
+  amount: 5.22
+}, {
+  date: "2025-10-16",
+  amount: 5.40
+}, {
+  date: "2025-09-16",
+  amount: 6.01
+}, {
+  date: "2025-08-15",
+  amount: 5.88
+}, {
+  date: "2025-07-16",
+  amount: 6.12
+}, {
+  date: "2025-06-16",
+  amount: 5.94
+}, {
+  date: "2025-05-16",
+  amount: 6.20
+}, {
+  date: "2025-04-16",
+  amount: 5.80
+}, {
+  date: "2025-03-17",
+  amount: 10.10
+}];
+var SECTOR = {
+  XSTR: "Cash ETF",
+  WBTC: "Crypto ETC",
+  COPA: "Commodities",
+  GOOGL: "Tech",
+  MSFT: "Tech",
+  AMZN: "Tech",
+  UBER: "Tech",
+  INTC: "Tech",
+  AAOI: "Tech",
+  OKLO: "Nuclear",
+  ENPH: "Clean Energy",
+  PLUG: "Clean Energy",
+  CVX: "Oil & Gas",
+  URNM: "Uranium",
+  NVO: "Healthcare",
+  BIIB: "Healthcare",
+  OSCR: "Healthcare",
+  CRCL: "Fintech",
+  MSTR: "Crypto Proxy",
+  JNVR: "Crypto Proxy",
+  DEFE: "Crypto Proxy",
+  MANU: "Consumer",
+  DGE: "Consumer",
+  RKLB: "Aerospace",
+  OPEN: "Real Estate",
+  TDS: "Telecom",
+  SHAR: "Media",
+  BKIR: "EM Trust",
+  IKOR: "EM ETF",
+  XDJP: "Japan ETF",
+  JEQP: "Income ETF",
+  STRIVE: "Other"
+};
+var PAL = ["#2563EB", "#7C3AED", "#059669", "#DC2626", "#D97706", "#DB2777", "#0891B2", "#65A30D", "#EA580C", "#9333EA", "#0284C7", "#16A34A"];
+var fmt = function fmt(n) {
+  return "£" + Math.abs(n).toLocaleString("en-GB", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+};
+var fmtQ = function fmtQ(n) {
+  return (+n).toLocaleString("en-GB", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 6
+  });
+};
+var fmtPct = function fmtPct(n) {
+  return (n >= 0 ? "+" : "") + n.toFixed(2) + "%";
+};
+var ISA_CASH = 19614.67;
+var TIMEFRAMES = ["1D", "1W", "1M", "3M", "YTD", "1Y"];
+
+// ── PRICE FETCHING ────────────────────────────────────────────────────────────
+function fetchYahooViaProxy(_x) {
+  return _fetchYahooViaProxy.apply(this, arguments);
+}
+function _fetchYahooViaProxy() {
+  _fetchYahooViaProxy = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(symbol) {
+    var url, _inner$chart$result$, _inner$chart, res, data, inner, _t2;
+    return _regenerator().w(function (_context4) {
+      while (1) switch (_context4.p = _context4.n) {
+        case 0:
+          url = "https://query1.finance.yahoo.com/v8/finance/chart/".concat(symbol, "?interval=1d&range=5d");
+          _context4.p = 1;
+          _context4.n = 2;
+          return fetch(PROXY + encodeURIComponent(url), {
+            signal: AbortSignal.timeout(8000)
+          });
+        case 2:
+          res = _context4.v;
+          _context4.n = 3;
+          return res.json();
+        case 3:
+          data = _context4.v;
+          // corsproxy may wrap the response
+          inner = data !== null && data !== void 0 && data.chart ? data : data !== null && data !== void 0 && data.contents ? JSON.parse(data.contents) : data;
+          return _context4.a(2, (_inner$chart$result$ = inner === null || inner === void 0 || (_inner$chart = inner.chart) === null || _inner$chart === void 0 || (_inner$chart = _inner$chart.result) === null || _inner$chart === void 0 || (_inner$chart = _inner$chart[0]) === null || _inner$chart === void 0 || (_inner$chart = _inner$chart.meta) === null || _inner$chart === void 0 ? void 0 : _inner$chart.regularMarketPrice) !== null && _inner$chart$result$ !== void 0 ? _inner$chart$result$ : null);
+        case 4:
+          _context4.p = 4;
+          _t2 = _context4.v;
+          return _context4.a(2, null);
+      }
+    }, _callee4, null, [[1, 4]]);
+  }));
+  return _fetchYahooViaProxy.apply(this, arguments);
+}
+function fetchYahooPricesAll() {
+  return _fetchYahooPricesAll.apply(this, arguments);
+} // ── WALLET FETCHING ───────────────────────────────────────────────────────────
+// Uses Etherscan (CORS-friendly) + CoinGecko for prices
+// Much more reliable than Ethplorer freekey for token balances
+function _fetchYahooPricesAll() {
+  _fetchYahooPricesAll = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6() {
+    var usdGbp, fxRaw, results, tickers, chunks, i, _i, _chunks, chunk, _t3;
+    return _regenerator().w(function (_context6) {
+      while (1) switch (_context6.p = _context6.n) {
+        case 0:
+          // Step 1: live USD/GBP rate from Yahoo via proxy
+          usdGbp = 0.79;
+          _context6.p = 1;
+          _context6.n = 2;
+          return fetchYahooViaProxy("GBPUSD=X");
+        case 2:
+          fxRaw = _context6.v;
+          if (fxRaw) usdGbp = 1 / fxRaw;
+          _context6.n = 4;
+          break;
+        case 3:
+          _context6.p = 3;
+          _t3 = _context6.v;
+        case 4:
+          results = {};
+          tickers = HOLDINGS.map(function (h) {
+            return h.ticker;
+          }); // Fetch in batches of 5 with short delay
+          chunks = [];
+          for (i = 0; i < tickers.length; i += 5) chunks.push(tickers.slice(i, i + 5));
+          _i = 0, _chunks = chunks;
+        case 5:
+          if (!(_i < _chunks.length)) {
+            _context6.n = 8;
+            break;
+          }
+          chunk = _chunks[_i];
+          _context6.n = 6;
+          return Promise.all(chunk.map(/*#__PURE__*/function () {
+            var _ref12 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5(ticker) {
+              var cfg, rawPrice, price;
+              return _regenerator().w(function (_context5) {
+                while (1) switch (_context5.n) {
+                  case 0:
+                    cfg = YAHOO_MAP[ticker];
+                    if (cfg !== null && cfg !== void 0 && cfg.y) {
+                      _context5.n = 1;
+                      break;
+                    }
+                    return _context5.a(2);
+                  case 1:
+                    _context5.n = 2;
+                    return fetchYahooViaProxy(cfg.y);
+                  case 2:
+                    rawPrice = _context5.v;
+                    if (!(rawPrice == null)) {
+                      _context5.n = 3;
+                      break;
+                    }
+                    return _context5.a(2);
+                  case 3:
+                    price = rawPrice;
+                    if (cfg.pence) price = rawPrice / 100; // GBp → GBP
+                    else if (cfg.usd) price = rawPrice * usdGbp; // USD → GBP
+                    // else already GBP (London ETFs)
+                    results[ticker] = Math.round(price * 10000) / 10000;
+                  case 4:
+                    return _context5.a(2);
+                }
+              }, _callee5);
+            }));
+            return function (_x5) {
+              return _ref12.apply(this, arguments);
+            };
+          }()));
+        case 6:
+          _context6.n = 7;
+          return new Promise(function (r) {
+            return setTimeout(r, 250);
+          });
+        case 7:
+          _i++;
+          _context6.n = 5;
+          break;
+        case 8:
+          return _context6.a(2, {
+            prices: results,
+            usdGbp: usdGbp
+          });
+      }
+    }, _callee6, null, [[1, 3]]);
+  }));
+  return _fetchYahooPricesAll.apply(this, arguments);
+}
+function fetchEthPrice() {
+  return _fetchEthPrice.apply(this, arguments);
+}
+function _fetchEthPrice() {
+  _fetchEthPrice = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7() {
+    var res, d, _t4;
+    return _regenerator().w(function (_context7) {
+      while (1) switch (_context7.p = _context7.n) {
+        case 0:
+          _context7.p = 0;
+          _context7.n = 1;
+          return fetch("https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=gbp,usd", {
+            signal: AbortSignal.timeout(6000)
+          });
+        case 1:
+          res = _context7.v;
+          _context7.n = 2;
+          return res.json();
+        case 2:
+          d = _context7.v;
+          return _context7.a(2, {
+            gbp: d.ethereum.gbp,
+            usd: d.ethereum.usd
+          });
+        case 3:
+          _context7.p = 3;
+          _t4 = _context7.v;
+          return _context7.a(2, {
+            gbp: 2000,
+            usd: 2500
+          });
+      }
+    }, _callee7, null, [[0, 3]]);
+  }));
+  return _fetchEthPrice.apply(this, arguments);
+}
+function fetchTokenPricesCoingecko(_x2) {
+  return _fetchTokenPricesCoingecko.apply(this, arguments);
+}
+function _fetchTokenPricesCoingecko() {
+  _fetchTokenPricesCoingecko = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8(contractAddresses) {
+    var addrs, url, res, _t5;
+    return _regenerator().w(function (_context8) {
+      while (1) switch (_context8.p = _context8.n) {
+        case 0:
+          if (contractAddresses.length) {
+            _context8.n = 1;
+            break;
+          }
+          return _context8.a(2, {});
+        case 1:
+          _context8.p = 1;
+          addrs = contractAddresses.slice(0, 50).join(","); // CoinGecko limit
+          url = "https://api.coingecko.com/api/v3/simple/token_price/ethereum?contract_addresses=".concat(addrs, "&vs_currencies=usd,gbp");
+          _context8.n = 2;
+          return fetch(url, {
+            signal: AbortSignal.timeout(8000)
+          });
+        case 2:
+          res = _context8.v;
+          _context8.n = 3;
+          return res.json();
+        case 3:
+          return _context8.a(2, _context8.v);
+        case 4:
+          _context8.p = 4;
+          _t5 = _context8.v;
+          return _context8.a(2, {});
+      }
+    }, _callee8, null, [[1, 4]]);
+  }));
+  return _fetchTokenPricesCoingecko.apply(this, arguments);
+}
+function fetchWalletFull(_x3) {
+  return _fetchWalletFull.apply(this, arguments);
+} // ── TIMEFRAME CHANGE CALC ────────────────────────────────────────────────────
+function _fetchWalletFull() {
+  _fetchWalletFull = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0(address) {
+    var ethRes, ethData, ethBal, txRes, txData, tokenMap, contractAddrs, balances, heldTokens, prices, tokens, _t7;
+    return _regenerator().w(function (_context0) {
+      while (1) switch (_context0.p = _context0.n) {
+        case 0:
+          _context0.p = 0;
+          _context0.n = 1;
+          return fetch("https://api.etherscan.io/api?module=account&action=balance&address=".concat(address, "&tag=latest"), {
+            signal: AbortSignal.timeout(8000)
+          });
+        case 1:
+          ethRes = _context0.v;
+          _context0.n = 2;
+          return ethRes.json();
+        case 2:
+          ethData = _context0.v;
+          ethBal = ethData.status === "1" ? Number(ethData.result) / 1e18 : 0; // 2. ERC-20 token transfers to find held tokens
+          _context0.n = 3;
+          return fetch("https://api.etherscan.io/api?module=account&action=tokentx&address=".concat(address, "&sort=desc&offset=200"), {
+            signal: AbortSignal.timeout(10000)
+          });
+        case 3:
+          txRes = _context0.v;
+          _context0.n = 4;
+          return txRes.json();
+        case 4:
+          txData = _context0.v;
+          // Collect unique tokens from transfers
+          tokenMap = {};
+          if (txData.status === "1") {
+            txData.result.forEach(function (tx) {
+              if (!tokenMap[tx.contractAddress]) {
+                tokenMap[tx.contractAddress] = {
+                  contractAddress: tx.contractAddress,
+                  symbol: tx.tokenSymbol,
+                  name: tx.tokenName,
+                  decimals: parseInt(tx.tokenDecimal) || 18
+                };
+              }
+            });
+          }
+
+          // 3. Fetch actual current balance for each token
+          contractAddrs = Object.keys(tokenMap);
+          _context0.n = 5;
+          return Promise.all(contractAddrs.map(/*#__PURE__*/function () {
+            var _ref13 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9(addr) {
+              var url, r, d, tok, balance, _t6;
+              return _regenerator().w(function (_context9) {
+                while (1) switch (_context9.p = _context9.n) {
+                  case 0:
+                    _context9.p = 0;
+                    url = "https://api.etherscan.io/api?module=account&action=tokenbalance&contractaddress=".concat(addr, "&address=").concat(address, "&tag=latest");
+                    _context9.n = 1;
+                    return fetch(url, {
+                      signal: AbortSignal.timeout(6000)
+                    });
+                  case 1:
+                    r = _context9.v;
+                    _context9.n = 2;
+                    return r.json();
+                  case 2:
+                    d = _context9.v;
+                    if (!(d.status !== "1")) {
+                      _context9.n = 3;
+                      break;
+                    }
+                    return _context9.a(2, null);
+                  case 3:
+                    tok = tokenMap[addr];
+                    balance = Number(d.result) / Math.pow(10, tok.decimals);
+                    return _context9.a(2, balance > 0 ? _objectSpread(_objectSpread({}, tok), {}, {
+                      balance: balance
+                    }) : null);
+                  case 4:
+                    _context9.p = 4;
+                    _t6 = _context9.v;
+                    return _context9.a(2, null);
+                }
+              }, _callee9, null, [[0, 4]]);
+            }));
+            return function (_x6) {
+              return _ref13.apply(this, arguments);
+            };
+          }()));
+        case 5:
+          balances = _context0.v;
+          heldTokens = balances.filter(Boolean); // 4. Get GBP prices from CoinGecko for all held tokens at once
+          _context0.n = 6;
+          return fetchTokenPricesCoingecko(heldTokens.map(function (t) {
+            return t.contractAddress;
+          }));
+        case 6:
+          prices = _context0.v;
+          // 5. Assemble final token list with GBP values
+          tokens = heldTokens.map(function (tok) {
+            var _priceData$gbp, _priceData$usd;
+            var priceData = prices[tok.contractAddress.toLowerCase()];
+            var priceGbp = (_priceData$gbp = priceData === null || priceData === void 0 ? void 0 : priceData.gbp) !== null && _priceData$gbp !== void 0 ? _priceData$gbp : 0;
+            var priceUsd = (_priceData$usd = priceData === null || priceData === void 0 ? void 0 : priceData.usd) !== null && _priceData$usd !== void 0 ? _priceData$usd : 0;
+            // Stablecoins: if CoinGecko has no price, try to infer from symbol
+            var isStable = ["USDC", "USDT", "DAI", "BUSD", "TUSD", "USDP"].includes(tok.symbol);
+            var finalGbp = priceGbp || (isStable ? 0.79 : 0); // rough USD→GBP for stables
+            var finalUsd = priceUsd || (isStable ? 1.0 : 0);
+            return _objectSpread(_objectSpread({}, tok), {}, {
+              priceGbp: finalGbp,
+              priceUsd: finalUsd,
+              valueGbp: tok.balance * finalGbp,
+              valueUsd: tok.balance * finalUsd
+            });
+          }).filter(function (t) {
+            return t.valueGbp > 0.01 || t.valueUsd > 0.01;
+          }).sort(function (a, b) {
+            return b.valueGbp - a.valueGbp;
+          });
+          return _context0.a(2, {
+            ethBal: ethBal,
+            tokens: tokens,
+            status: "live"
+          });
+        case 7:
+          _context0.p = 7;
+          _t7 = _context0.v;
+          console.error("Wallet fetch error:", _t7);
+          return _context0.a(2, {
+            ethBal: 0,
+            tokens: [],
+            status: "error"
+          });
+      }
+    }, _callee0, null, [[0, 7]]);
+  }));
+  return _fetchWalletFull.apply(this, arguments);
+}
+function getTfLabel(tf) {
+  if (tf === "1D") return "today";
+  if (tf === "1W") return "past week";
+  if (tf === "1M") return "past month";
+  if (tf === "3M") return "past 3 months";
+  if (tf === "YTD") return "year to date";
+  if (tf === "1Y") return "past year";
+}
+
+// ── COMPONENTS ────────────────────────────────────────────────────────────────
+function PnLBadge(_ref) {
+  var value = _ref.value,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? 13 : _ref$size;
+  if (value == null) return /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#94A3B8",
+      fontSize: size - 1
+    }
+  }, "\u2014");
+  var pos = value >= 0;
+  return /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: pos ? "#059669" : "#DC2626",
+      fontWeight: 700,
+      fontSize: size
+    }
+  }, pos ? "▲ " : "▼ ", fmt(Math.abs(value)));
+}
+function PctBadge(_ref2) {
+  var value = _ref2.value;
+  if (value == null) return /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#CBD5E1",
+      fontSize: 11
+    }
+  }, "\u2014");
+  var pos = value >= 0;
+  return /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: pos ? "#059669" : "#DC2626",
+      fontSize: 12,
+      background: pos ? "#DCFCE7" : "#FEE2E2",
+      padding: "2px 8px",
+      borderRadius: 4,
+      fontWeight: 600
+    }
+  }, fmtPct(value));
+}
+function KPI(_ref3) {
+  var label = _ref3.label,
+    value = _ref3.value,
+    sub = _ref3.sub,
+    subColor = _ref3.subColor,
+    border = _ref3.border;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "#FFF",
+      border: "1px solid ".concat(border || "#E2E8F0"),
+      borderRadius: 12,
+      padding: "16px 20px",
+      flex: 1,
+      minWidth: 130,
+      boxShadow: "0 1px 3px rgba(0,0,0,0.05)"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#94A3B8",
+      fontSize: 10,
+      textTransform: "uppercase",
+      letterSpacing: 1.5,
+      marginBottom: 6
+    }
+  }, label), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#0F172A",
+      fontWeight: 700,
+      fontSize: 19,
+      lineHeight: 1.2
+    }
+  }, value), sub && /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: subColor || "#94A3B8",
+      fontSize: 12,
+      marginTop: 4
+    }
+  }, sub));
+}
+function Dot(_ref4) {
+  var status = _ref4.status;
+  var c = {
+    live: "#059669",
+    stale: "#D97706",
+    error: "#DC2626",
+    loading: "#94A3B8"
+  }[status] || "#94A3B8";
+  var l = {
+    live: "live",
+    stale: "Feb 2026",
+    error: "error",
+    loading: "loading…"
+  }[status] || status;
+  return /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: 5,
+      fontSize: 10,
+      color: "#94A3B8"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 6,
+      height: 6,
+      borderRadius: "50%",
+      background: c,
+      display: "inline-block",
+      boxShadow: status === "live" ? "0 0 5px ".concat(c) : undefined
+    }
+  }), l);
+}
+function Th(_ref5) {
+  var col = _ref5.col,
+    label = _ref5.label,
+    s = _ref5.s,
+    onSort = _ref5.onSort,
+    _ref5$align = _ref5.align,
+    align = _ref5$align === void 0 ? "left" : _ref5$align;
+  var active = s.col === col;
+  return /*#__PURE__*/React.createElement("th", {
+    onClick: function onClick() {
+      return onSort(col);
+    },
+    style: {
+      color: active ? "#2563EB" : "#94A3B8",
+      fontSize: 10,
+      textTransform: "uppercase",
+      letterSpacing: 1,
+      padding: "10px 14px",
+      textAlign: align,
+      borderBottom: "2px solid #F1F5F9",
+      cursor: "pointer",
+      userSelect: "none",
+      background: "#F8FAFC",
+      whiteSpace: "nowrap",
+      fontWeight: 600
+    }
+  }, label, " ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      opacity: 0.4
+    }
+  }, active ? s.dir === -1 ? "↓" : "↑" : "·"));
+}
+
+// ── INCOME ESTIMATOR ──────────────────────────────────────────────────────────
+function IncomeEstimator(_ref6) {
+  var holdings = _ref6.holdings,
+    wallets = _ref6.wallets;
+  var estDivs = useMemo(function () {
+    return holdings.map(function (h) {
+      var yld = DIV_YIELD[h.ticker];
+      if (!yld) return null;
+      var annual = h.value * (yld / 100);
+      return {
+        ticker: h.ticker,
+        name: h.name,
+        "yield": yld,
+        annual: annual,
+        monthly: annual / 12
+      };
+    }).filter(Boolean).sort(function (a, b) {
+      return b.annual - a.annual;
+    });
+  }, [holdings]);
+  var totalEstDiv = estDivs.reduce(function (s, d) {
+    return s + d.annual;
+  }, 0);
+  var histDiv12m = DIVIDENDS.reduce(function (s, d) {
+    return s + d.amount;
+  }, 0);
+  var histInt12m = INTEREST.reduce(function (s, i) {
+    return s + i.amount;
+  }, 0);
+  var totalEthGbp = wallets.reduce(function (s, w) {
+    return s + (w.ethValueGbp || 0);
+  }, 0);
+  var estStaking = totalEthGbp * (3.5 / 100);
+  var card = {
+    background: "#FFF",
+    border: "1px solid #E2E8F0",
+    borderRadius: 12,
+    padding: 20,
+    marginBottom: 16,
+    boxShadow: "0 1px 3px rgba(0,0,0,0.05)"
+  };
+  var thS = {
+    color: "#94A3B8",
+    fontSize: 10,
+    textTransform: "uppercase",
+    letterSpacing: 1,
+    padding: "10px 14px",
+    borderBottom: "2px solid #F1F5F9",
+    background: "#F8FAFC",
+    fontWeight: 600,
+    textAlign: "left"
+  };
+  var tdS = {
+    padding: "10px 14px",
+    borderBottom: "1px solid #F8FAFC",
+    fontSize: 13
+  };
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 18
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#0F172A",
+      fontWeight: 700,
+      fontSize: 22
+    }
+  }, "Income Estimates"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#94A3B8",
+      fontSize: 12,
+      marginTop: 4
+    }
+  }, "Projected forward income based on current holdings")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 12,
+      marginBottom: 18,
+      flexWrap: "wrap"
+    }
+  }, /*#__PURE__*/React.createElement(KPI, {
+    label: "Est. Annual Dividends",
+    value: fmt(totalEstDiv),
+    sub: "from known yields",
+    subColor: "#059669",
+    border: "#DCFCE7"
+  }), /*#__PURE__*/React.createElement(KPI, {
+    label: "Historical 12m Divs",
+    value: fmt(histDiv12m),
+    sub: "actual received",
+    border: "#DBEAFE"
+  }), /*#__PURE__*/React.createElement(KPI, {
+    label: "Cash Interest (12m)",
+    value: fmt(histInt12m),
+    sub: "actual received",
+    border: "#DBEAFE"
+  }), /*#__PURE__*/React.createElement(KPI, {
+    label: "Est. ETH Staking",
+    value: fmt(estStaking),
+    sub: "3.5% APR estimate",
+    subColor: "#7C3AED",
+    border: "#EDE9FE"
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 14,
+      marginBottom: 16
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: card
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#64748B",
+      fontSize: 10,
+      marginBottom: 14,
+      textTransform: "uppercase",
+      letterSpacing: 1.5,
+      fontWeight: 600
+    }
+  }, "Est. Annual Dividends by Holding"), estDivs.slice(0, 8).map(function (d, i) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: d.ticker,
+      style: {
+        display: "flex",
+        alignItems: "center",
+        gap: 10,
+        marginBottom: 8
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#64748B",
+        fontSize: 10,
+        width: 52,
+        flexShrink: 0,
+        fontWeight: 700
+      }
+    }, d.ticker), /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#94A3B8",
+        fontSize: 9,
+        width: 28,
+        flexShrink: 0
+      }
+    }, d["yield"], "%"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        flex: 1,
+        background: "#F1F5F9",
+        borderRadius: 3,
+        height: 6,
+        overflow: "hidden"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        width: "".concat(d.annual / totalEstDiv * 100, "%"),
+        height: "100%",
+        background: PAL[i % PAL.length],
+        borderRadius: 3
+      }
+    })), /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#0F172A",
+        fontSize: 11,
+        fontWeight: 700,
+        width: 72,
+        textAlign: "right"
+      }
+    }, fmt(d.annual)));
+  })), /*#__PURE__*/React.createElement("div", {
+    style: card
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#64748B",
+      fontSize: 10,
+      marginBottom: 16,
+      textTransform: "uppercase",
+      letterSpacing: 1.5,
+      fontWeight: 600
+    }
+  }, "Monthly Income Breakdown"), [{
+    label: "Dividends (est.)",
+    val: totalEstDiv / 12,
+    color: "#2563EB",
+    note: "based on yields"
+  }, {
+    label: "Dividends (12m avg)",
+    val: histDiv12m / 12,
+    color: "#059669",
+    note: "historical avg"
+  }, {
+    label: "ISA Cash Interest",
+    val: histInt12m / 12,
+    color: "#D97706",
+    note: "historical avg"
+  }, {
+    label: "ETH Staking (est.)",
+    val: estStaking / 12,
+    color: "#7C3AED",
+    note: "3.5% APR"
+  }].map(function (r) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: r.label,
+      style: {
+        display: "flex",
+        alignItems: "center",
+        gap: 12,
+        marginBottom: 12
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        width: 8,
+        height: 8,
+        borderRadius: 2,
+        background: r.color,
+        flexShrink: 0
+      }
+    }), /*#__PURE__*/React.createElement("div", {
+      style: {
+        flex: 1
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#0F172A",
+        fontSize: 13,
+        fontWeight: 600
+      }
+    }, fmt(r.val), /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: "#94A3B8",
+        fontWeight: 400,
+        fontSize: 11
+      }
+    }, "/mo")), /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#94A3B8",
+        fontSize: 10
+      }
+    }, r.label, " \xB7 ", r.note)), /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#0F172A",
+        fontSize: 12,
+        fontWeight: 700,
+        textAlign: "right"
+      }
+    }, fmt(r.val * 12), "/yr"));
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderTop: "2px solid #F1F5F9",
+      paddingTop: 12,
+      display: "flex",
+      justifyContent: "space-between"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#64748B",
+      fontWeight: 700,
+      fontSize: 12
+    }
+  }, "Total estimated"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#0F172A",
+      fontWeight: 700,
+      fontSize: 14
+    }
+  }, fmt((totalEstDiv + estStaking + histInt12m) / 12), "/mo")))), /*#__PURE__*/React.createElement("div", {
+    style: card
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#64748B",
+      fontSize: 10,
+      marginBottom: 14,
+      textTransform: "uppercase",
+      letterSpacing: 1.5,
+      fontWeight: 600
+    }
+  }, "Dividend Yield by Holding"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflowX: "auto"
+    }
+  }, /*#__PURE__*/React.createElement("table", {
+    style: {
+      width: "100%",
+      borderCollapse: "collapse"
+    }
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, ["Ticker", "Name", "Value", "Yield", "Annual Income", "Monthly"].map(function (h) {
+    return /*#__PURE__*/React.createElement("th", {
+      key: h,
+      style: thS
+    }, h);
+  }))), /*#__PURE__*/React.createElement("tbody", null, estDivs.map(function (d, i) {
+    var _holdings$find;
+    return /*#__PURE__*/React.createElement("tr", {
+      key: d.ticker,
+      style: {
+        background: i % 2 ? "#F8FAFC" : "#FFF"
+      }
+    }, /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#2563EB",
+        fontWeight: 700
+      })
+    }, d.ticker), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#64748B",
+        fontSize: 12
+      })
+    }, d.name), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        fontWeight: 600
+      })
+    }, fmt(((_holdings$find = holdings.find(function (h) {
+      return h.ticker === d.ticker;
+    })) === null || _holdings$find === void 0 ? void 0 : _holdings$find.value) || 0)), /*#__PURE__*/React.createElement("td", {
+      style: tdS
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        background: "#DBEAFE",
+        color: "#1D4ED8",
+        padding: "2px 8px",
+        borderRadius: 4,
+        fontSize: 11,
+        fontWeight: 600
+      }
+    }, d["yield"], "%")), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        fontWeight: 700,
+        color: "#059669"
+      })
+    }, fmt(d.annual)), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#64748B"
+      })
+    }, fmt(d.monthly)));
+  }), /*#__PURE__*/React.createElement("tr", {
+    style: {
+      background: "#F0FDF4",
+      borderTop: "2px solid #BBF7D0"
+    }
+  }, /*#__PURE__*/React.createElement("td", {
+    colSpan: 4,
+    style: _objectSpread(_objectSpread({}, tdS), {}, {
+      fontWeight: 700,
+      color: "#059669"
+    })
+  }, "Total"), /*#__PURE__*/React.createElement("td", {
+    style: _objectSpread(_objectSpread({}, tdS), {}, {
+      fontWeight: 700,
+      color: "#059669",
+      fontSize: 14
+    })
+  }, fmt(totalEstDiv)), /*#__PURE__*/React.createElement("td", {
+    style: _objectSpread(_objectSpread({}, tdS), {}, {
+      fontWeight: 700,
+      color: "#059669"
+    })
+  }, fmt(totalEstDiv / 12)))))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 12,
+      padding: "10px 14px",
+      background: "#FFFBEB",
+      borderRadius: 8,
+      border: "1px solid #FDE68A",
+      fontSize: 11,
+      color: "#92400E"
+    }
+  }, "\u26A0 Estimates only. Yields from known dividend history. ETH staking APR varies. Past dividends \u2260 future payments.")));
+}
+
+// ── APP ───────────────────────────────────────────────────────────────────────
+function App() {
+  var _useState = useState("dashboard"),
+    _useState2 = _slicedToArray(_useState, 2),
+    tab = _useState2[0],
+    setTab = _useState2[1];
+  var _useState3 = useState(FALLBACK),
+    _useState4 = _slicedToArray(_useState3, 2),
+    prices = _useState4[0],
+    setPrices = _useState4[1];
+  var _useState5 = useState("loading"),
+    _useState6 = _slicedToArray(_useState5, 2),
+    pxStatus = _useState6[0],
+    setPxS = _useState6[1];
+  var _useState7 = useState(0.79),
+    _useState8 = _slicedToArray(_useState7, 2),
+    usdGbp = _useState8[0],
+    setFX = _useState8[1];
+  var _useState9 = useState(null),
+    _useState0 = _slicedToArray(_useState9, 2),
+    lastUp = _useState0[0],
+    setLastUp = _useState0[1];
+  var _useState1 = useState(0),
+    _useState10 = _slicedToArray(_useState1, 2),
+    ethPriceGbp = _useState10[0],
+    setEthGbp = _useState10[1];
+  var _useState11 = useState(ETH_WALLETS.map(function (w) {
+      return _objectSpread(_objectSpread({}, w), {}, {
+        ethBal: 0,
+        ethValueGbp: 0,
+        tokens: [],
+        status: "loading"
+      });
+    })),
+    _useState12 = _slicedToArray(_useState11, 2),
+    wallets = _useState12[0],
+    setWallets = _useState12[1];
+  var _useState13 = useState({
+      col: "value",
+      dir: -1
+    }),
+    _useState14 = _slicedToArray(_useState13, 2),
+    ftSort = _useState14[0],
+    setSort = _useState14[1];
+  var _useState15 = useState("1M"),
+    _useState16 = _slicedToArray(_useState15, 2),
+    tf = _useState16[0],
+    setTf = _useState16[1];
+  var _useState17 = useState(null),
+    _useState18 = _slicedToArray(_useState17, 2),
+    tfChange = _useState18[0],
+    setTfChange = _useState18[1];
+  var fetchPrices = useCallback(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+    var _yield$fetchYahooPric, p, fx, _t;
+    return _regenerator().w(function (_context) {
+      while (1) switch (_context.p = _context.n) {
+        case 0:
+          setPxS("loading");
+          _context.p = 1;
+          _context.n = 2;
+          return fetchYahooPricesAll();
+        case 2:
+          _yield$fetchYahooPric = _context.v;
+          p = _yield$fetchYahooPric.prices;
+          fx = _yield$fetchYahooPric.usdGbp;
+          if (Object.keys(p).length > 5) {
+            setPrices(function (prev) {
+              return _objectSpread(_objectSpread({}, prev), p);
+            });
+            setFX(fx);
+            setPxS("live");
+            setLastUp(new Date());
+          } else {
+            setPxS("stale");
+          }
+          _context.n = 4;
+          break;
+        case 3:
+          _context.p = 3;
+          _t = _context.v;
+          setPxS("stale");
+        case 4:
+          return _context.a(2);
+      }
+    }, _callee, null, [[1, 3]]);
+  })), []);
+  var fetchWallets = useCallback(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+    var eth, results;
+    return _regenerator().w(function (_context3) {
+      while (1) switch (_context3.n) {
+        case 0:
+          _context3.n = 1;
+          return fetchEthPrice();
+        case 1:
+          eth = _context3.v;
+          setEthGbp(eth.gbp);
+          _context3.n = 2;
+          return Promise.all(ETH_WALLETS.map(/*#__PURE__*/function () {
+            var _ref9 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(w) {
+              var data;
+              return _regenerator().w(function (_context2) {
+                while (1) switch (_context2.n) {
+                  case 0:
+                    _context2.n = 1;
+                    return fetchWalletFull(w.address);
+                  case 1:
+                    data = _context2.v;
+                    return _context2.a(2, _objectSpread(_objectSpread({}, w), {}, {
+                      ethBal: data.ethBal,
+                      ethValueGbp: data.ethBal * eth.gbp,
+                      tokens: data.tokens,
+                      status: data.status
+                    }));
+                }
+              }, _callee2);
+            }));
+            return function (_x4) {
+              return _ref9.apply(this, arguments);
+            };
+          }()));
+        case 2:
+          results = _context3.v;
+          setWallets(results);
+        case 3:
+          return _context3.a(2);
+      }
+    }, _callee3);
+  })), []);
+  useEffect(function () {
+    fetchPrices();
+    fetchWallets();
+  }, []);
+  useEffect(function () {
+    var iv = setInterval(function () {
+      fetchPrices();
+      fetchWallets();
+    }, REFRESH_MS);
+    return function () {
+      return clearInterval(iv);
+    };
+  }, []);
+  var holdings = useMemo(function () {
+    return HOLDINGS.map(function (h) {
+      var _prices$h$ticker;
+      var price = (_prices$h$ticker = prices[h.ticker]) !== null && _prices$h$ticker !== void 0 ? _prices$h$ticker : 0;
+      var value = h.qty * price;
+      var pnl = h.avgCost != null ? (price - h.avgCost) * h.qty : null;
+      var pct = h.avgCost != null && h.avgCost > 0 ? (price - h.avgCost) / h.avgCost * 100 : null;
+      return _objectSpread(_objectSpread({}, h), {}, {
+        price: price,
+        value: value,
+        pnl: pnl,
+        pct: pct
+      });
+    });
+  }, [prices]);
+  var ftVal = useMemo(function () {
+    return holdings.reduce(function (s, h) {
+      return s + h.value;
+    }, 0);
+  }, [holdings]);
+  var ftCost = useMemo(function () {
+    return holdings.reduce(function (s, h) {
+      return s + (h.avgCost != null ? h.avgCost * h.qty : 0);
+    }, 0);
+  }, [holdings]);
+  var ftPnL = useMemo(function () {
+    return holdings.reduce(function (s, h) {
+      var _h$pnl;
+      return s + ((_h$pnl = h.pnl) !== null && _h$pnl !== void 0 ? _h$pnl : 0);
+    }, 0);
+  }, [holdings]);
+  var ftPct = ftCost > 0 ? ftPnL / ftCost * 100 : 0;
+  var walletTotal = wallets.reduce(function (s, w) {
+    return s + (w.ethValueGbp || 0) + w.tokens.reduce(function (ts, t) {
+      return ts + (t.valueGbp || 0);
+    }, 0);
+  }, 0);
+  var totalVal = ftVal + ISA_CASH + walletTotal;
+  var divTotal = DIVIDENDS.reduce(function (s, d) {
+    return s + d.amount;
+  }, 0);
+  var intTotal = INTEREST.reduce(function (s, i) {
+    return s + i.amount;
+  }, 0);
+
+  // Timeframe % change — uses FALLBACK vs live as proxy when no historical data
+  // For a proper implementation, compare current vs fallback prices
+  var displayChange = useMemo(function () {
+    if (pxStatus !== "live") return null;
+    // Calculate using current live vs fallback (Feb 2026) as "period start" proxy for 1M
+    var liveVal = holdings.reduce(function (s, h) {
+      return s + h.value;
+    }, 0);
+    var feb26Val = HOLDINGS.reduce(function (s, h) {
+      return s + h.qty * (FALLBACK[h.ticker] || h.price || 0);
+    }, 0);
+    var days = {
+      "1D": null,
+      // need intraday - not available, show null
+      "1W": null,
+      "1M": {
+        abs: liveVal - feb26Val,
+        pct: (liveVal - feb26Val) / feb26Val * 100
+      },
+      "3M": null,
+      "YTD": {
+        abs: liveVal - feb26Val,
+        pct: (liveVal - feb26Val) / feb26Val * 100
+      },
+      "1Y": null
+    };
+    return days[tf];
+  }, [holdings, pxStatus, tf]);
+  var pieData = useMemo(function () {
+    var sorted = _toConsumableArray(holdings).sort(function (a, b) {
+      return b.value - a.value;
+    });
+    var top10 = sorted.slice(0, 10);
+    var otherVal = sorted.slice(10).reduce(function (s, h) {
+      return s + h.value;
+    }, 0) + ISA_CASH;
+    return [].concat(_toConsumableArray(top10.map(function (h) {
+      return {
+        name: h.ticker,
+        value: Math.round(h.value)
+      };
+    })), [{
+      name: "Other+Cash",
+      value: Math.round(otherVal)
+    }]);
+  }, [holdings]);
+  var divByMonth = useMemo(function () {
+    var m = {};
+    DIVIDENDS.forEach(function (d) {
+      var mo = d.date.slice(0, 7);
+      m[mo] = (m[mo] || 0) + d.amount;
+    });
+    return Object.entries(m).sort().map(function (_ref0) {
+      var _ref1 = _slicedToArray(_ref0, 2),
+        k = _ref1[0],
+        v = _ref1[1];
+      return {
+        month: k.slice(5),
+        amount: +v.toFixed(2)
+      };
+    });
+  }, []);
+  var sorted = useMemo(function () {
+    return _toConsumableArray(holdings).sort(function (a, b) {
+      var g = function g(h) {
+        var _h$pnl2, _h$pct, _h$ftSort$col;
+        return ftSort.col === "value" ? h.value : ftSort.col === "pnl" ? (_h$pnl2 = h.pnl) !== null && _h$pnl2 !== void 0 ? _h$pnl2 : -Infinity : ftSort.col === "pct" ? (_h$pct = h.pct) !== null && _h$pct !== void 0 ? _h$pct : -Infinity : (_h$ftSort$col = h[ftSort.col]) !== null && _h$ftSort$col !== void 0 ? _h$ftSort$col : 0;
+      };
+      return (g(a) > g(b) ? 1 : -1) * ftSort.dir;
+    });
+  }, [holdings, ftSort]);
+  var toggleSort = function toggleSort(col) {
+    return setSort(function (s) {
+      return {
+        col: col,
+        dir: s.col === col ? -s.dir : -1
+      };
+    });
+  };
+
+  // ── Styles ──────────────────────────────────────────────────────────────────
+  var card = {
+    background: "#FFF",
+    border: "1px solid #E2E8F0",
+    borderRadius: 12,
+    padding: 20,
+    marginBottom: 16,
+    boxShadow: "0 1px 3px rgba(0,0,0,0.05)"
+  };
+  var tdS = {
+    padding: "10px 14px",
+    borderBottom: "1px solid #F8FAFC",
+    fontSize: 13
+  };
+  var thS = {
+    color: "#94A3B8",
+    fontSize: 10,
+    textTransform: "uppercase",
+    letterSpacing: 1,
+    padding: "10px 14px",
+    textAlign: "left",
+    borderBottom: "2px solid #F1F5F9",
+    cursor: "default",
+    background: "#F8FAFC",
+    whiteSpace: "nowrap",
+    fontWeight: 600
+  };
+  var nb = function nb(a) {
+    return {
+      background: a ? "#EFF6FF" : "transparent",
+      border: a ? "1px solid #BFDBFE" : "1px solid transparent",
+      borderRadius: 7,
+      color: a ? "#2563EB" : "#64748B",
+      padding: "6px 14px",
+      cursor: "pointer",
+      fontSize: 11,
+      fontFamily: "'DM Mono',monospace",
+      fontWeight: a ? 700 : 400,
+      transition: "all 0.1s"
+    };
+  };
+  var tfBtn = function tfBtn(a) {
+    return {
+      background: a ? "#2563EB" : "#F1F5F9",
+      border: "none",
+      borderRadius: 6,
+      color: a ? "#FFF" : "#64748B",
+      padding: "5px 12px",
+      cursor: "pointer",
+      fontSize: 11,
+      fontWeight: a ? 700 : 500,
+      fontFamily: "'DM Mono',monospace"
+    };
+  };
+  var tt = {
+    contentStyle: {
+      background: "#FFF",
+      border: "1px solid #E2E8F0",
+      color: "#0F172A",
+      fontFamily: "'DM Mono',monospace",
+      fontSize: 12,
+      boxShadow: "0 4px 12px rgba(0,0,0,0.08)"
+    }
+  };
+  var TABS = ["dashboard", "freetrade", "wallets", "income", "estimates"];
+  var TL = {
+    dashboard: "◈ Dashboard",
+    freetrade: "📈 Freetrade",
+    wallets: "⬡ Wallets",
+    income: "💰 Income",
+    estimates: "📊 Estimates"
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: "'DM Mono',monospace",
+      background: "#F8FAFC",
+      minHeight: "100vh",
+      color: "#0F172A"
+    }
+  }, /*#__PURE__*/React.createElement("style", null, "*{box-sizing:border-box;margin:0;padding:0} tr:hover td{background:#F0F9FF!important} button:hover{opacity:0.85}\n        ::-webkit-scrollbar{width:5px;height:5px} ::-webkit-scrollbar-track{background:#F1F5F9}\n        ::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:3px}"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "#FFF",
+      borderBottom: "1px solid #E2E8F0",
+      display: "flex",
+      alignItems: "center",
+      padding: "0 24px",
+      height: 54,
+      gap: 4,
+      position: "sticky",
+      top: 0,
+      zIndex: 100,
+      boxShadow: "0 1px 4px rgba(0,0,0,0.04)"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#2563EB",
+      fontWeight: 700,
+      fontSize: 14,
+      letterSpacing: 4,
+      marginRight: 20,
+      flexShrink: 0
+    }
+  }, "FOLIO"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 3
+    }
+  }, TABS.map(function (t) {
+    return /*#__PURE__*/React.createElement("button", {
+      key: t,
+      onClick: function onClick() {
+        return setTab(t);
+      },
+      style: nb(tab === t)
+    }, TL[t]);
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginLeft: "auto",
+      display: "flex",
+      alignItems: "center",
+      gap: 12,
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement(Dot, {
+    status: pxStatus
+  }), lastUp && /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#CBD5E1",
+      fontSize: 10
+    }
+  }, lastUp.toLocaleTimeString("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit"
+  })), /*#__PURE__*/React.createElement("button", {
+    onClick: function onClick() {
+      setPxS("loading");
+      fetchPrices();
+      fetchWallets();
+    },
+    style: {
+      background: "#F1F5F9",
+      border: "none",
+      borderRadius: 6,
+      color: "#64748B",
+      fontSize: 11,
+      padding: "4px 12px",
+      cursor: "pointer",
+      fontFamily: "'DM Mono',monospace"
+    }
+  }, "\u21BB refresh"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: "24px 26px",
+      maxWidth: 1340,
+      margin: "0 auto"
+    }
+  }, tab === "dashboard" && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "#FFF",
+      borderRadius: 14,
+      padding: "24px 28px",
+      marginBottom: 20,
+      border: "1px solid #E2E8F0",
+      boxShadow: "0 1px 4px rgba(0,0,0,0.05)"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "flex-start",
+      flexWrap: "wrap",
+      gap: 16
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#94A3B8",
+      fontSize: 11,
+      textTransform: "uppercase",
+      letterSpacing: 2,
+      marginBottom: 8
+    }
+  }, "Total Portfolio"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#0F172A",
+      fontWeight: 700,
+      fontSize: 44,
+      letterSpacing: -1,
+      lineHeight: 1
+    }
+  }, fmt(totalVal)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 12,
+      display: "flex",
+      gap: 14,
+      alignItems: "center",
+      flexWrap: "wrap"
+    }
+  }, displayChange ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(PnLBadge, {
+    value: displayChange.abs,
+    size: 15
+  }), /*#__PURE__*/React.createElement(PctBadge, {
+    value: displayChange.pct
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#94A3B8",
+      fontSize: 11
+    }
+  }, getTfLabel(tf))) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(PnLBadge, {
+    value: ftPnL,
+    size: 15
+  }), /*#__PURE__*/React.createElement(PctBadge, {
+    value: ftPct
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#CBD5E1",
+      fontSize: 11
+    }
+  }, "total unrealised P&L vs cost basis")))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "flex-end",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#94A3B8",
+      fontSize: 10,
+      textTransform: "uppercase",
+      letterSpacing: 1
+    }
+  }, "Period change"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 3,
+      background: "#F1F5F9",
+      borderRadius: 8,
+      padding: 3
+    }
+  }, TIMEFRAMES.map(function (t) {
+    return /*#__PURE__*/React.createElement("button", {
+      key: t,
+      onClick: function onClick() {
+        return setTf(t);
+      },
+      style: tfBtn(tf === t)
+    }, t);
+  })), !displayChange && pxStatus === "live" && /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#94A3B8",
+      fontSize: 10
+    }
+  }, "1M vs Feb 2026 prices available \xB7 others need historical API")))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 12,
+      marginBottom: 18,
+      flexWrap: "wrap"
+    }
+  }, /*#__PURE__*/React.createElement(KPI, {
+    label: "Freetrade ISA",
+    value: fmt(ftVal + ISA_CASH),
+    sub: "Holdings ".concat(fmt(ftVal), " + Cash \xA3").concat(ISA_CASH.toLocaleString()),
+    border: "#DBEAFE"
+  }), /*#__PURE__*/React.createElement(KPI, {
+    label: "ETH Wallets",
+    value: fmt(walletTotal),
+    sub: "".concat(wallets.filter(function (w) {
+      return w.status === "live";
+    }).length, "/").concat(wallets.length, " wallets live"),
+    subColor: "#059669",
+    border: "#EDE9FE"
+  }), /*#__PURE__*/React.createElement(KPI, {
+    label: "12m Income",
+    value: fmt(divTotal + intTotal),
+    sub: "dividends + interest",
+    subColor: "#059669",
+    border: "#DCFCE7"
+  }), /*#__PURE__*/React.createElement(KPI, {
+    label: "USD/GBP",
+    value: "\xA3".concat(usdGbp.toFixed(4)),
+    sub: "live rate",
+    border: "#FEF9C3"
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 14,
+      marginBottom: 16
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: card
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#64748B",
+      fontSize: 10,
+      marginBottom: 14,
+      textTransform: "uppercase",
+      letterSpacing: 1.5,
+      fontWeight: 600
+    }
+  }, "Portfolio by Position"), /*#__PURE__*/React.createElement(ResponsiveContainer, {
+    width: "100%",
+    height: 210
+  }, /*#__PURE__*/React.createElement(PieChart, null, /*#__PURE__*/React.createElement(Pie, {
+    data: pieData,
+    cx: "50%",
+    cy: "50%",
+    innerRadius: 58,
+    outerRadius: 88,
+    paddingAngle: 2,
+    dataKey: "value"
+  }, pieData.map(function (_, i) {
+    return /*#__PURE__*/React.createElement(Cell, {
+      key: i,
+      fill: PAL[i % PAL.length]
+    });
+  })), /*#__PURE__*/React.createElement(Tooltip, _extends({
+    formatter: function formatter(v) {
+      return fmt(v);
+    }
+  }, tt)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexWrap: "wrap",
+      gap: "5px 12px",
+      marginTop: 8
+    }
+  }, pieData.map(function (d, i) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: d.name,
+      style: {
+        display: "flex",
+        alignItems: "center",
+        gap: 5,
+        fontSize: 10
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        width: 7,
+        height: 7,
+        borderRadius: 2,
+        background: PAL[i % PAL.length],
+        flexShrink: 0
+      }
+    }), /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: "#64748B"
+      }
+    }, d.name), /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: "#0F172A",
+        fontWeight: 700
+      }
+    }, (d.value / totalVal * 100).toFixed(1), "%"));
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: card
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#64748B",
+      fontSize: 10,
+      marginBottom: 12,
+      textTransform: "uppercase",
+      letterSpacing: 1.5,
+      fontWeight: 600
+    }
+  }, "Top Positions"), /*#__PURE__*/React.createElement("table", {
+    style: {
+      width: "100%",
+      borderCollapse: "collapse"
+    }
+  }, /*#__PURE__*/React.createElement("tbody", null, _toConsumableArray(holdings).sort(function (a, b) {
+    return b.value - a.value;
+  }).slice(0, 8).map(function (h, i) {
+    return /*#__PURE__*/React.createElement("tr", {
+      key: h.ticker,
+      style: {
+        background: i % 2 ? "#F8FAFC" : "#FFF"
+      }
+    }, /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#2563EB",
+        fontWeight: 700,
+        width: 56
+      })
+    }, h.ticker), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#64748B",
+        fontSize: 11,
+        maxWidth: 140,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap"
+      })
+    }, h.name), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        textAlign: "right",
+        fontWeight: 700
+      })
+    }, fmt(h.value)), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        textAlign: "right"
+      })
+    }, /*#__PURE__*/React.createElement(PctBadge, {
+      value: h.pct
+    })));
+  }))))), /*#__PURE__*/React.createElement("div", {
+    style: card
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#64748B",
+      fontSize: 10,
+      marginBottom: 14,
+      textTransform: "uppercase",
+      letterSpacing: 1.5,
+      fontWeight: 600
+    }
+  }, "ETH Wallets"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 14,
+      flexWrap: "wrap"
+    }
+  }, wallets.map(function (w) {
+    var wTotal = (w.ethValueGbp || 0) + w.tokens.reduce(function (s, t) {
+      return s + (t.valueGbp || 0);
+    }, 0);
+    return /*#__PURE__*/React.createElement("div", {
+      key: w.address,
+      style: {
+        flex: 1,
+        minWidth: 220,
+        background: "#F8FAFC",
+        borderRadius: 10,
+        padding: "14px 16px",
+        border: "1px solid #E2E8F0"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginBottom: 6
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: "#0F172A",
+        fontWeight: 700,
+        fontSize: 13
+      }
+    }, w.label), /*#__PURE__*/React.createElement(Dot, {
+      status: w.status
+    })), /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#94A3B8",
+        fontSize: 10,
+        fontFamily: "monospace",
+        marginBottom: 10
+      }
+    }, w.address.slice(0, 10), "\u2026", w.address.slice(-6)), /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#0F172A",
+        fontWeight: 700,
+        fontSize: 20
+      }
+    }, fmt(wTotal)), /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#94A3B8",
+        fontSize: 11,
+        marginTop: 4
+      }
+    }, (w.ethBal || 0).toFixed(4), " ETH", w.tokens.length > 0 && " \xB7 ".concat(w.tokens.length, " token").concat(w.tokens.length !== 1 ? "s" : "")), w.tokens.slice(0, 3).map(function (t) {
+      return /*#__PURE__*/React.createElement("div", {
+        key: t.symbol,
+        style: {
+          display: "flex",
+          justifyContent: "space-between",
+          marginTop: 6,
+          fontSize: 11
+        }
+      }, /*#__PURE__*/React.createElement("span", {
+        style: {
+          color: "#7C3AED",
+          fontWeight: 600
+        }
+      }, t.symbol), /*#__PURE__*/React.createElement("span", {
+        style: {
+          color: "#374151"
+        }
+      }, fmtQ(t.balance), " \u2192 ", fmt(t.valueGbp)));
+    }));
+  })))), tab === "freetrade" && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 18
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#0F172A",
+      fontWeight: 700,
+      fontSize: 22
+    }
+  }, "Freetrade ISA"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#94A3B8",
+      fontSize: 12,
+      marginTop: 4
+    }
+  }, holdings.length, " positions \xB7 ", /*#__PURE__*/React.createElement(Dot, {
+    status: pxStatus
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 12,
+      marginBottom: 18,
+      flexWrap: "wrap"
+    }
+  }, /*#__PURE__*/React.createElement(KPI, {
+    label: "Holdings",
+    value: fmt(ftVal),
+    border: "#DBEAFE"
+  }), /*#__PURE__*/React.createElement(KPI, {
+    label: "ISA Cash",
+    value: fmt(ISA_CASH),
+    sub: "uninvested"
+  }), /*#__PURE__*/React.createElement(KPI, {
+    label: "Cost Basis",
+    value: fmt(ftCost),
+    sub: "known positions"
+  }), /*#__PURE__*/React.createElement(KPI, {
+    label: "Unrealised P&L",
+    value: /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: ftPnL >= 0 ? "#059669" : "#DC2626"
+      }
+    }, fmt(ftPnL)),
+    sub: fmtPct(ftPct),
+    subColor: ftPnL >= 0 ? "#059669" : "#DC2626",
+    border: ftPnL >= 0 ? "#DCFCE7" : "#FEE2E2"
+  })), /*#__PURE__*/React.createElement("div", {
+    style: card
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflowX: "auto"
+    }
+  }, /*#__PURE__*/React.createElement("table", {
+    style: {
+      width: "100%",
+      borderCollapse: "collapse",
+      minWidth: 860
+    }
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement(Th, {
+    col: "ticker",
+    label: "Ticker",
+    s: ftSort,
+    onSort: toggleSort
+  }), /*#__PURE__*/React.createElement("th", {
+    style: thS
+  }, "Name"), /*#__PURE__*/React.createElement("th", {
+    style: thS
+  }, "Type"), /*#__PURE__*/React.createElement(Th, {
+    col: "qty",
+    label: "Qty",
+    s: ftSort,
+    onSort: toggleSort,
+    align: "right"
+  }), /*#__PURE__*/React.createElement(Th, {
+    col: "avgCost",
+    label: "Avg Cost",
+    s: ftSort,
+    onSort: toggleSort,
+    align: "right"
+  }), /*#__PURE__*/React.createElement(Th, {
+    col: "price",
+    label: "Price",
+    s: ftSort,
+    onSort: toggleSort,
+    align: "right"
+  }), /*#__PURE__*/React.createElement(Th, {
+    col: "value",
+    label: "Value",
+    s: ftSort,
+    onSort: toggleSort,
+    align: "right"
+  }), /*#__PURE__*/React.createElement("th", {
+    style: _objectSpread(_objectSpread({}, thS), {}, {
+      textAlign: "right"
+    })
+  }, "Wt%"), /*#__PURE__*/React.createElement(Th, {
+    col: "pnl",
+    label: "P&L",
+    s: ftSort,
+    onSort: toggleSort,
+    align: "right"
+  }), /*#__PURE__*/React.createElement(Th, {
+    col: "pct",
+    label: "Return",
+    s: ftSort,
+    onSort: toggleSort,
+    align: "right"
+  }))), /*#__PURE__*/React.createElement("tbody", null, sorted.map(function (h, i) {
+    return /*#__PURE__*/React.createElement("tr", {
+      key: h.ticker,
+      style: {
+        background: i % 2 ? "#F8FAFC" : "#FFF"
+      }
+    }, /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#2563EB",
+        fontWeight: 700
+      })
+    }, h.ticker), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#64748B",
+        fontSize: 12,
+        maxWidth: 180,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap"
+      })
+    }, h.name), /*#__PURE__*/React.createElement("td", {
+      style: tdS
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        background: "#F1F5F9",
+        color: "#64748B",
+        padding: "2px 6px",
+        borderRadius: 4,
+        fontSize: 10,
+        fontWeight: 600
+      }
+    }, h.type)), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        textAlign: "right",
+        color: "#94A3B8",
+        fontSize: 11
+      })
+    }, fmtQ(h.qty)), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        textAlign: "right",
+        color: h.avgCost == null ? "#CBD5E1" : "#374151"
+      })
+    }, h.avgCost == null ? "—" : fmt(h.avgCost)), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        textAlign: "right",
+        fontWeight: 600
+      })
+    }, fmt(h.price)), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        textAlign: "right",
+        fontWeight: 700
+      })
+    }, fmt(h.value)), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        textAlign: "right",
+        color: "#94A3B8",
+        fontSize: 11
+      })
+    }, (h.value / (ftVal || 1) * 100).toFixed(1), "%"), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        textAlign: "right"
+      })
+    }, /*#__PURE__*/React.createElement(PnLBadge, {
+      value: h.pnl
+    })), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        textAlign: "right"
+      })
+    }, /*#__PURE__*/React.createElement(PctBadge, {
+      value: h.pct
+    })));
+  })))))), tab === "wallets" && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 18
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#0F172A",
+      fontWeight: 700,
+      fontSize: 22
+    }
+  }, "ETH Wallets"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#94A3B8",
+      fontSize: 12,
+      marginTop: 4
+    }
+  }, "Live on-chain balances via Etherscan + CoinGecko")), wallets.map(function (w, wi) {
+    var wTotal = (w.ethValueGbp || 0) + w.tokens.reduce(function (s, t) {
+      return s + (t.valueGbp || 0);
+    }, 0);
+    return /*#__PURE__*/React.createElement("div", {
+      key: w.address,
+      style: {
+        marginBottom: wi < wallets.length - 1 ? 28 : 0
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        alignItems: "center",
+        gap: 12,
+        marginBottom: 12
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#0F172A",
+        fontWeight: 700,
+        fontSize: 17
+      }
+    }, w.label), /*#__PURE__*/React.createElement("code", {
+      style: {
+        color: "#94A3B8",
+        fontSize: 11,
+        background: "#F1F5F9",
+        padding: "2px 8px",
+        borderRadius: 4
+      }
+    }, w.address.slice(0, 12), "\u2026", w.address.slice(-8)), /*#__PURE__*/React.createElement(Dot, {
+      status: w.status
+    })), /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        gap: 12,
+        marginBottom: 14,
+        flexWrap: "wrap"
+      }
+    }, /*#__PURE__*/React.createElement(KPI, {
+      label: "ETH Balance",
+      value: w.ethBal > 0 ? "".concat(w.ethBal.toFixed(4), " ETH") : "0 ETH",
+      sub: w.ethValueGbp > 0 ? fmt(w.ethValueGbp) : "—",
+      subColor: "#059669",
+      border: "#EDE9FE"
+    }), /*#__PURE__*/React.createElement(KPI, {
+      label: "ETH Price",
+      value: ethPriceGbp ? fmt(ethPriceGbp) : "—",
+      sub: "CoinGecko",
+      border: "#EDE9FE"
+    }), /*#__PURE__*/React.createElement(KPI, {
+      label: "Tokens",
+      value: w.status === "loading" ? "…" : w.tokens.length,
+      sub: w.tokens.length ? fmt(w.tokens.reduce(function (s, t) {
+        return s + (t.valueGbp || 0);
+      }, 0)) : "no ERC-20 found"
+    }), /*#__PURE__*/React.createElement(KPI, {
+      label: "Wallet Total",
+      value: fmt(wTotal),
+      border: "#EDE9FE"
+    })), w.status === "loading" && /*#__PURE__*/React.createElement("div", {
+      style: _objectSpread(_objectSpread({}, card), {}, {
+        textAlign: "center",
+        color: "#94A3B8",
+        padding: "40px 0",
+        fontSize: 13
+      })
+    }, "Fetching on-chain data\u2026"), w.status === "error" && /*#__PURE__*/React.createElement("div", {
+      style: _objectSpread(_objectSpread({}, card), {}, {
+        textAlign: "center",
+        color: "#DC2626",
+        padding: "36px 0",
+        fontSize: 13
+      })
+    }, "\u26A0 Could not fetch wallet data \u2014 check connection and try refreshing"), w.status === "live" && /*#__PURE__*/React.createElement("div", {
+      style: card
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#64748B",
+        fontSize: 10,
+        marginBottom: 14,
+        textTransform: "uppercase",
+        letterSpacing: 1.5,
+        fontWeight: 600
+      }
+    }, "Holdings"), /*#__PURE__*/React.createElement("table", {
+      style: {
+        width: "100%",
+        borderCollapse: "collapse"
+      }
+    }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, ["Asset", "Symbol", "Balance", "Price (USD)", "Price (GBP)", "Value (GBP)", "% of Wallet"].map(function (h) {
+      return /*#__PURE__*/React.createElement("th", {
+        key: h,
+        style: thS
+      }, h);
+    }))), /*#__PURE__*/React.createElement("tbody", null, /*#__PURE__*/React.createElement("tr", {
+      style: {
+        background: "#FAF5FF"
+      }
+    }, /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        fontWeight: 700,
+        color: "#7C3AED"
+      })
+    }, "Ethereum"), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#7C3AED",
+        fontWeight: 700
+      })
+    }, "ETH"), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#374151"
+      })
+    }, (w.ethBal || 0).toFixed(6)), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#374151"
+      })
+    }, "$", ethPriceGbp ? (ethPriceGbp / usdGbp).toFixed(2) : "—"), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#374151"
+      })
+    }, ethPriceGbp ? fmt(ethPriceGbp) : "—"), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        fontWeight: 700,
+        color: "#0F172A"
+      })
+    }, fmt(w.ethValueGbp || 0)), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#94A3B8",
+        fontSize: 11
+      })
+    }, wTotal > 0 ? (w.ethValueGbp / wTotal * 100).toFixed(1) : 0, "%")), w.tokens.map(function (t, i) {
+      var _t$name;
+      return /*#__PURE__*/React.createElement("tr", {
+        key: t.symbol + i,
+        style: {
+          background: i % 2 ? "#F8FAFC" : "#FFF"
+        }
+      }, /*#__PURE__*/React.createElement("td", {
+        style: _objectSpread(_objectSpread({}, tdS), {}, {
+          color: "#374151"
+        })
+      }, (_t$name = t.name) === null || _t$name === void 0 ? void 0 : _t$name.slice(0, 24)), /*#__PURE__*/React.createElement("td", {
+        style: _objectSpread(_objectSpread({}, tdS), {}, {
+          color: "#7C3AED",
+          fontWeight: 700
+        })
+      }, t.symbol), /*#__PURE__*/React.createElement("td", {
+        style: _objectSpread(_objectSpread({}, tdS), {}, {
+          color: "#374151"
+        })
+      }, fmtQ(t.balance)), /*#__PURE__*/React.createElement("td", {
+        style: _objectSpread(_objectSpread({}, tdS), {}, {
+          color: "#374151"
+        })
+      }, t.priceUsd > 0 ? "$".concat(t.priceUsd.toFixed(t.priceUsd < 0.01 ? 6 : 4)) : "—"), /*#__PURE__*/React.createElement("td", {
+        style: _objectSpread(_objectSpread({}, tdS), {}, {
+          color: "#374151"
+        })
+      }, t.priceGbp > 0 ? fmt(t.priceGbp) : "—"), /*#__PURE__*/React.createElement("td", {
+        style: _objectSpread(_objectSpread({}, tdS), {}, {
+          fontWeight: 700,
+          color: "#0F172A"
+        })
+      }, t.valueGbp > 0 ? fmt(t.valueGbp) : "< £0.01"), /*#__PURE__*/React.createElement("td", {
+        style: _objectSpread(_objectSpread({}, tdS), {}, {
+          color: "#94A3B8",
+          fontSize: 11
+        })
+      }, wTotal > 0 && t.valueGbp > 0 ? (t.valueGbp / wTotal * 100).toFixed(1) : 0, "%"));
+    }), w.tokens.length === 0 && /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", {
+      colSpan: 7,
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        textAlign: "center",
+        color: "#CBD5E1",
+        padding: "24px 0",
+        fontSize: 13
+      })
+    }, "No ERC-20 tokens with value detected in this wallet"))))));
+  })), tab === "income" && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 18
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#0F172A",
+      fontWeight: 700,
+      fontSize: 22
+    }
+  }, "Income"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#94A3B8",
+      fontSize: 12,
+      marginTop: 4
+    }
+  }, "Actual received \xB7 Mar 2025 \u2013 Mar 2026")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 12,
+      marginBottom: 18,
+      flexWrap: "wrap"
+    }
+  }, /*#__PURE__*/React.createElement(KPI, {
+    label: "Total Dividends",
+    value: fmt(divTotal),
+    sub: DIVIDENDS.length + " payments",
+    subColor: "#059669",
+    border: "#DCFCE7"
+  }), /*#__PURE__*/React.createElement(KPI, {
+    label: "Cash Interest",
+    value: fmt(intTotal),
+    sub: "12 payments",
+    border: "#DBEAFE"
+  }), /*#__PURE__*/React.createElement(KPI, {
+    label: "Total Income",
+    value: fmt(divTotal + intTotal),
+    border: "#DCFCE7"
+  }), /*#__PURE__*/React.createElement(KPI, {
+    label: "Monthly Average",
+    value: fmt((divTotal + intTotal) / 12),
+    sub: "div + interest",
+    border: "#FEF9C3"
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 14,
+      marginBottom: 16
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: card
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#64748B",
+      fontSize: 10,
+      marginBottom: 14,
+      textTransform: "uppercase",
+      letterSpacing: 1.5,
+      fontWeight: 600
+    }
+  }, "Monthly Dividends"), /*#__PURE__*/React.createElement(ResponsiveContainer, {
+    width: "100%",
+    height: 200
+  }, /*#__PURE__*/React.createElement(BarChart, {
+    data: divByMonth,
+    margin: {
+      top: 4,
+      right: 8,
+      left: 0,
+      bottom: 0
+    }
+  }, /*#__PURE__*/React.createElement(CartesianGrid, {
+    strokeDasharray: "3 3",
+    stroke: "#F1F5F9"
+  }), /*#__PURE__*/React.createElement(XAxis, {
+    dataKey: "month",
+    tick: {
+      fill: "#94A3B8",
+      fontSize: 11
+    },
+    axisLine: false,
+    tickLine: false
+  }), /*#__PURE__*/React.createElement(YAxis, {
+    tick: {
+      fill: "#94A3B8",
+      fontSize: 11
+    },
+    axisLine: false,
+    tickLine: false,
+    tickFormatter: function tickFormatter(v) {
+      return "£" + v;
+    }
+  }), /*#__PURE__*/React.createElement(Tooltip, _extends({
+    formatter: function formatter(v) {
+      return [fmt(v), "Dividends"];
+    }
+  }, tt)), /*#__PURE__*/React.createElement(Bar, {
+    dataKey: "amount",
+    fill: "#2563EB",
+    radius: [3, 3, 0, 0]
+  })))), /*#__PURE__*/React.createElement("div", {
+    style: card
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#64748B",
+      fontSize: 10,
+      marginBottom: 14,
+      textTransform: "uppercase",
+      letterSpacing: 1.5,
+      fontWeight: 600
+    }
+  }, "By Payer"), Object.entries(DIVIDENDS.reduce(function (m, d) {
+    m[d.name] = (m[d.name] || 0) + d.amount;
+    return m;
+  }, {})).sort(function (a, b) {
+    return b[1] - a[1];
+  }).map(function (_ref10, i) {
+    var _ref11 = _slicedToArray(_ref10, 2),
+      name = _ref11[0],
+      amt = _ref11[1];
+    return /*#__PURE__*/React.createElement("div", {
+      key: name,
+      style: {
+        display: "flex",
+        alignItems: "center",
+        gap: 10,
+        marginBottom: 8
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#64748B",
+        fontSize: 10,
+        width: 130,
+        flexShrink: 0,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap"
+      }
+    }, name), /*#__PURE__*/React.createElement("div", {
+      style: {
+        flex: 1,
+        background: "#F1F5F9",
+        borderRadius: 3,
+        height: 6
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        width: "".concat(amt / divTotal * 100, "%"),
+        height: "100%",
+        background: PAL[i % PAL.length],
+        borderRadius: 3
+      }
+    })), /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#0F172A",
+        fontSize: 11,
+        fontWeight: 700,
+        width: 62,
+        textAlign: "right"
+      }
+    }, fmt(amt)));
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: card
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#64748B",
+      fontSize: 10,
+      marginBottom: 14,
+      textTransform: "uppercase",
+      letterSpacing: 1.5,
+      fontWeight: 600
+    }
+  }, "All Payments"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflowX: "auto"
+    }
+  }, /*#__PURE__*/React.createElement("table", {
+    style: {
+      width: "100%",
+      borderCollapse: "collapse"
+    }
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, ["Date", "Ticker", "Name", "Amount"].map(function (h) {
+    return /*#__PURE__*/React.createElement("th", {
+      key: h,
+      style: thS
+    }, h);
+  }))), /*#__PURE__*/React.createElement("tbody", null, [].concat(DIVIDENDS).sort(function (a, b) {
+    return b.date.localeCompare(a.date);
+  }).map(function (d, i) {
+    return /*#__PURE__*/React.createElement("tr", {
+      key: i,
+      style: {
+        background: i % 2 ? "#F8FAFC" : "#FFF"
+      }
+    }, /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#94A3B8",
+        fontSize: 12
+      })
+    }, d.date), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#2563EB",
+        fontWeight: 700
+      })
+    }, d.ticker), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        color: "#64748B"
+      })
+    }, d.name), /*#__PURE__*/React.createElement("td", {
+      style: _objectSpread(_objectSpread({}, tdS), {}, {
+        fontWeight: 700,
+        textAlign: "right"
+      })
+    }, fmt(d.amount)));
+  }), /*#__PURE__*/React.createElement("tr", {
+    style: {
+      borderTop: "2px solid #E2E8F0",
+      background: "#F0FDF4"
+    }
+  }, /*#__PURE__*/React.createElement("td", {
+    colSpan: 3,
+    style: _objectSpread(_objectSpread({}, tdS), {}, {
+      fontWeight: 700,
+      color: "#059669"
+    })
+  }, "Total"), /*#__PURE__*/React.createElement("td", {
+    style: _objectSpread(_objectSpread({}, tdS), {}, {
+      fontWeight: 700,
+      color: "#059669",
+      textAlign: "right",
+      fontSize: 14
+    })
+  }, fmt(divTotal)))))))), tab === "estimates" && /*#__PURE__*/React.createElement(IncomeEstimator, {
+    holdings: holdings,
+    wallets: wallets
+  })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
+
+</script>
+</body>
+</html>
